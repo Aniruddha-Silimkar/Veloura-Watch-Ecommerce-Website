@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../lib/api';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReviewCard from '../components/ReviewCard';
 import AnnouncementCard from '../components/AnnouncementCard';
@@ -27,7 +28,7 @@ export default function Community() {
   // Fetch products for dropdown when modal opens
   useEffect(() => {
     if (showModal && products.length === 0) {
-      fetch('/api/products')
+      fetch(apiUrl('/api/products'))
         .then((res) => res.json())
         .then((data) => setProducts(data.products || data))
         .catch((err) => console.error('Failed to fetch products:', err));
@@ -37,11 +38,11 @@ export default function Community() {
   const fetchReviews = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/reviews?sort=${sortBy}`);
+      const res = await fetch(apiUrl(`/api/reviews?sort=${sortBy}`));
       const data = await res.json();
       setReviews(data);
 
-      const annRes = await fetch('/api/announcements');
+      const annRes = await fetch(apiUrl('/api/announcements'));
       if (annRes.ok) {
         const annData = await annRes.json();
         setAnnouncements(annData);
@@ -63,7 +64,7 @@ export default function Community() {
 
   const handleDeleteReview = async (id) => {
     try {
-      const res = await fetch(`/api/reviews/${id}`, {
+      const res = await fetch(apiUrl(`/api/reviews/${id}`), {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${user?.token}`,
@@ -83,7 +84,7 @@ export default function Community() {
 
   const handleDeleteAnnouncement = async (id) => {
     try {
-      const res = await fetch(`/api/announcements/${id}`, {
+      const res = await fetch(apiUrl(`/api/announcements/${id}`), {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${user?.token}`,
@@ -104,7 +105,7 @@ export default function Community() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/reviews', {
+      const res = await fetch(apiUrl('/api/reviews'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -142,7 +143,7 @@ export default function Community() {
 
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/announcements', {
+      const res = await fetch(apiUrl('/api/announcements'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

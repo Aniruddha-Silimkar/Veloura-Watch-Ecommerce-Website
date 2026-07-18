@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../../lib/api';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -20,7 +21,7 @@ export default function AdminProductEdit() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(`/api/products/${id}`);
+        const res = await fetch(apiUrl(`/api/products/${id}`));
         const data = await res.json();
         if (res.ok) {
           setName(data.name);
@@ -43,7 +44,7 @@ export default function AdminProductEdit() {
   const submitHandler = async (e) => {
     e.preventDefault();
     try {
-      const res = await fetch(`/api/products/${id}`, {
+      const res = await fetch(apiUrl(`/api/products/${id}`), {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -98,7 +99,7 @@ export default function AdminProductEdit() {
 
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs uppercase tracking-widest text-white/50">Price (₹)</label>
+              <label className="text-xs uppercase tracking-widest text-white/50">Price (?)</label>
               <input
                 type="number"
                 value={price}

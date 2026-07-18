@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../../lib/api';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 
 export default function AdminUsers() {
@@ -9,7 +10,7 @@ export default function AdminUsers() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const res = await fetch('/api/users', {
+        const res = await fetch(apiUrl('/api/users'), {
           headers: {
             Authorization: `Bearer ${user.token}`,
           },

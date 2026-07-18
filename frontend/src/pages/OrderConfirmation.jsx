@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../lib/api';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
@@ -12,7 +13,7 @@ export default function OrderConfirmation() {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
-        const res = await fetch(`/api/orders/${id}`, {
+        const res = await fetch(apiUrl(`/api/orders/${id}`), {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         const data = await res.json();
@@ -96,7 +97,7 @@ export default function OrderConfirmation() {
                       <p className="text-sm font-serif text-white">{item.name}</p>
                       <p className="text-[8px] uppercase tracking-widest text-white/40">Qty: {item.quantity}</p>
                     </div>
-                    <p className="text-xs font-mono text-white/80">₹{item.price?.toLocaleString()}</p>
+                    <p className="text-xs font-mono text-white/80">?{item.price?.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
@@ -116,7 +117,7 @@ export default function OrderConfirmation() {
             <div className="border-t border-white/10 pt-6">
               <div className="flex justify-between items-center">
                 <span className="text-xs uppercase tracking-widest text-white">Total</span>
-                <span className="text-lg font-mono tracking-wider text-white">₹{order.totalPrice?.toLocaleString()}</span>
+                <span className="text-lg font-mono tracking-wider text-white">?{order.totalPrice?.toLocaleString()}</span>
               </div>
             </div>
           </div>

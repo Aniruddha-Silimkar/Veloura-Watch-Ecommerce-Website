@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../../lib/api';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { Package, CheckCircle } from 'lucide-react';
 
@@ -9,7 +10,7 @@ export default function AdminOrders() {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch('/api/orders', {
+      const res = await fetch(apiUrl('/api/orders'), {
         headers: {
           Authorization: `Bearer ${user.token}`,
         },
@@ -29,7 +30,7 @@ export default function AdminOrders() {
 
   const handleDeliver = async (id) => {
     try {
-      const res = await fetch(`/api/orders/${id}/deliver`, {
+      const res = await fetch(apiUrl(`/api/orders/${id}/deliver`), {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${user.token}`,
@@ -76,7 +77,7 @@ export default function AdminOrders() {
                   <td className="p-4 text-white/50">{order._id.substring(0, 8)}...</td>
                   <td className="p-4">{order.user ? order.user.username : 'Deleted User'}</td>
                   <td className="p-4 text-white/70">{new Date(order.createdAt).toLocaleDateString()}</td>
-                  <td className="p-4 font-serif">₹{order.totalPrice.toLocaleString('en-IN')}</td>
+                  <td className="p-4 font-serif">?{order.totalPrice.toLocaleString('en-IN')}</td>
                   <td className="p-4">
                     {order.isPaid ? (
                       <span className="text-green-500">Yes</span>

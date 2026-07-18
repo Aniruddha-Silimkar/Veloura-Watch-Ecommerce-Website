@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../lib/api';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -20,10 +21,10 @@ export default function Shop() {
 
   const priceRanges = [
     { label: 'All Prices', value: '' },
-    { label: 'Under ₹50,000', value: '0-50000' },
-    { label: '₹50,000 – ₹100,000', value: '50000-100000' },
-    { label: '₹100,000 – ₹200,000', value: '100000-200000' },
-    { label: 'Over ₹200,000', value: '200000-' },
+    { label: 'Under ?50,000', value: '0-50000' },
+    { label: '?50,000 – ?100,000', value: '50000-100000' },
+    { label: '?100,000 – ?200,000', value: '100000-200000' },
+    { label: 'Over ?200,000', value: '200000-' },
   ];
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function Shop() {
           if (max) params.append('maxPrice', max);
         }
 
-        const res = await fetch(`/api/products?${params.toString()}`);
+        const res = await fetch(apiUrl(`/api/products?${params.toString()}`));
         const data = await res.json();
         setProducts(data.products || []);
         if (data.categories) setCategories(data.categories);
@@ -273,7 +274,7 @@ export default function Shop() {
                   </div>
                   <div className="flex flex-col items-end shrink-0">
                     <p className="text-xs text-white/70 font-mono tracking-wider mb-2">
-                      ₹{product.price?.toLocaleString()}
+                      ?{product.price?.toLocaleString()}
                     </p>
                     <button
                       onClick={(e) => {

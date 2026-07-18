@@ -1,4 +1,5 @@
-﻿import { useState, useEffect } from 'react';
+﻿import { apiUrl } from '../lib/api';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -30,7 +31,7 @@ export default function Checkout() {
     const fetchProfile = async () => {
       if (!user || !user.token) return;
       try {
-        const res = await fetch('/api/users/profile', {
+        const res = await fetch(apiUrl('/api/users/profile'), {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         const data = await res.json();
@@ -89,7 +90,7 @@ export default function Checkout() {
       setLoading(true);
       try {
         // 1. Get Razorpay key
-        const keyRes = await fetch('/api/payment/key', {
+        const keyRes = await fetch(apiUrl('/api/payment/key'), {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         const { keyId } = await keyRes.json();
@@ -101,7 +102,7 @@ export default function Checkout() {
         }
 
         // 2. Create Order on our backend
-        const createRes = await fetch('/api/payment/create-order', {
+        const createRes = await fetch(apiUrl('/api/payment/create-order'), {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -125,7 +126,7 @@ export default function Checkout() {
             try {
               setLoading(true);
               // 4. Verify payment on our backend
-              const verifyRes = await fetch('/api/payment/verify', {
+              const verifyRes = await fetch(apiUrl('/api/payment/verify'), {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
@@ -165,7 +166,7 @@ export default function Checkout() {
                 }
               };
 
-              const res = await fetch('/api/orders', {
+              const res = await fetch(apiUrl('/api/orders'), {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
@@ -363,7 +364,7 @@ export default function Checkout() {
                   <div className="p-4 bg-luxury-gold/5 border border-luxury-gold/20 rounded">
                     <p className="text-[10px] uppercase tracking-widest text-luxury-gold mb-1">Test Mode Notice</p>
                     <p className="text-[10px] text-white/50 leading-relaxed">
-                      Razorpay limits test transactions significantly. If your cart exceeds this, the payment popup will show ₹100 to allow the test to succeed, but your actual order will be recorded correctly. Please use an <strong>Indian</strong> test card or Netbanking.
+                      Razorpay limits test transactions significantly. If your cart exceeds this, the payment popup will show ?100 to allow the test to succeed, but your actual order will be recorded correctly. Please use an <strong>Indian</strong> test card or Netbanking.
                     </p>
                   </div>
                 </motion.div>
@@ -399,14 +400,14 @@ export default function Checkout() {
                     <p className="text-xs font-serif">{item.name}</p>
                     <p className="text-[8px] uppercase tracking-widest text-white/40">Qty: {item.quantity}</p>
                   </div>
-                  <p className="text-xs font-mono">₹{item.price?.toLocaleString()}</p>
+                  <p className="text-xs font-mono">?{item.price?.toLocaleString()}</p>
                 </div>
               ))}
             </div>
             <div className="border-t border-white/10 pt-6">
               <div className="flex justify-between items-center">
                 <span className="text-xs uppercase tracking-widest">Total</span>
-                <span className="text-sm font-mono tracking-wider">₹{cartTotal.toLocaleString()}</span>
+                <span className="text-sm font-mono tracking-wider">?{cartTotal.toLocaleString()}</span>
               </div>
             </div>
           </div>
