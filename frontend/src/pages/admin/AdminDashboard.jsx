@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../../lib/api';
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Users, ShoppingBag, Package, DollarSign } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -24,15 +23,15 @@ export default function AdminDashboard() {
         const headers = { Authorization: `Bearer ${user.token}` };
         
         // Fetch users
-        const usersRes = await fetch(apiUrl('/api/users'), { headers });
+        const usersRes = await fetch('/api/users', { headers });
         const usersData = await usersRes.json();
         
         // Fetch orders
-        const ordersRes = await fetch(apiUrl('/api/orders'), { headers });
+        const ordersRes = await fetch('/api/orders', { headers });
         const ordersData = await ordersRes.json();
         
         // Fetch products
-        const productsRes = await fetch(apiUrl('/api/products'));
+        const productsRes = await fetch('/api/products');
         const productsData = await productsRes.json();
         
         // Calculate total revenue from paid orders
@@ -82,7 +81,7 @@ export default function AdminDashboard() {
   }, [user.token]);
 
   const statCards = [
-    { title: 'Total Revenue', value: `?${stats.revenue.toLocaleString('en-IN')}`, icon: DollarSign, color: 'text-luxury-gold' },
+    { title: 'Total Revenue', value: `₹${stats.revenue.toLocaleString('en-IN')}`, icon: DollarSign, color: 'text-luxury-gold' },
     { title: 'Total Orders', value: stats.orders, icon: ShoppingBag, color: 'text-white' },
     { title: 'Total Products', value: stats.products, icon: Package, color: 'text-white' },
     { title: 'Total Users', value: stats.users, icon: Users, color: 'text-white' },
@@ -154,7 +153,7 @@ export default function AdminDashboard() {
                   tick={{ fill: '#ffffff50', fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
-                  tickFormatter={(value) => `?${value}`}
+                  tickFormatter={(value) => `₹${value}`}
                   dx={-10}
                 />
                 <Tooltip 

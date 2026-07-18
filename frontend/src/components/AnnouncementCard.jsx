@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { MessageSquare, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -17,7 +16,7 @@ export default function AnnouncementCard({ announcement, onUpdate, onDelete }) {
 
     setIsReplying(true);
     try {
-      const res = await fetch(apiUrl(`/api/announcements/${announcement._id}/reply`), {
+      const res = await fetch(`/api/announcements/${announcement._id}/reply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

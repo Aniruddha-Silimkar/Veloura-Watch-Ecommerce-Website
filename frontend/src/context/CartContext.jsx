@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+﻿import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 
 const CartContext = createContext();
@@ -47,7 +46,7 @@ export function CartProvider({ children }) {
     const token = getToken();
     if (token) {
       // Logged in — fetch cart from backend
-      fetch(apiUrl('/api/cart'), {
+      fetch('/api/cart', {
         headers: { Authorization: `Bearer ${token}` },
       })
         .then((res) => res.json())
@@ -84,7 +83,7 @@ export function CartProvider({ children }) {
     if (token) {
       // Logged in — sync to backend
       try {
-        const res = await fetch(apiUrl('/api/cart'), {
+        const res = await fetch('/api/cart', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -129,7 +128,7 @@ export function CartProvider({ children }) {
     const token = getToken();
     if (token) {
       try {
-        const res = await fetch(apiUrl(`/api/cart/${productId}`), {
+        const res = await fetch(`/api/cart/${productId}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -159,7 +158,7 @@ export function CartProvider({ children }) {
     const token = getToken();
     if (token) {
       try {
-        const res = await fetch(apiUrl(`/api/cart/${productId}`), {
+        const res = await fetch(`/api/cart/${productId}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -189,7 +188,7 @@ export function CartProvider({ children }) {
     const token = getToken();
     if (token) {
       try {
-        await fetch(apiUrl('/api/cart'), {
+        await fetch('/api/cart', {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${token}` },
         });

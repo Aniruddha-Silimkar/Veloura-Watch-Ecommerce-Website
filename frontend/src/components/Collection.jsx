@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState, useEffect, useRef } from 'react';
+﻿import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
@@ -17,7 +16,7 @@ export default function Collection() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await fetch(apiUrl('/api/products'));
+        const res = await fetch('/api/products');
         const data = await res.json();
         setWatches(data.products || data);
       } catch (error) {
@@ -68,7 +67,7 @@ export default function Collection() {
                 </div>
                 <div className="flex flex-col items-end">
                   <p className="text-white/80 font-sans text-xs tracking-wider mb-2">
-                    ?{watch.price?.toLocaleString()}
+                    ₹{watch.price?.toLocaleString()}
                   </p>
                   <button 
                     onClick={(e) => {

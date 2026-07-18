@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
@@ -29,7 +28,7 @@ export default function Profile() {
         return;
       }
       try {
-        const res = await fetch(apiUrl('/api/users/profile'), {
+        const res = await fetch('/api/users/profile', {
           headers: { Authorization: `Bearer ${user.token}` },
         });
         const data = await res.json();
@@ -85,7 +84,7 @@ export default function Profile() {
         updateData.password = form.password;
       }
 
-      const res = await fetch(apiUrl('/api/users/profile'), {
+      const res = await fetch('/api/users/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../../lib/api';
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, Edit2, Trash2 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -13,7 +12,7 @@ export default function AdminProducts() {
 
   const fetchProducts = async () => {
     try {
-      const res = await fetch(apiUrl('/api/products'));
+      const res = await fetch('/api/products');
       const data = await res.json();
       setProducts(data.products || []);
     } catch (error) {
@@ -29,7 +28,7 @@ export default function AdminProducts() {
 
   const handleCreateProduct = async () => {
     try {
-      const res = await fetch(apiUrl('/api/products'), {
+      const res = await fetch('/api/products', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${user.token}`,
@@ -49,7 +48,7 @@ export default function AdminProducts() {
   const handleDeleteProduct = async (id) => {
     if (window.confirm('Are you sure you want to delete this product?')) {
       try {
-        const res = await fetch(apiUrl(`/api/products/${id}`), {
+        const res = await fetch(`/api/products/${id}`, {
           method: 'DELETE',
           headers: {
             Authorization: `Bearer ${user.token}`,
@@ -105,7 +104,7 @@ export default function AdminProducts() {
                 <tr key={product._id} className="hover:bg-white/[0.02] transition-colors">
                   <td className="p-4 text-white/50">{product._id.substring(0, 8)}...</td>
                   <td className="p-4 font-serif">{product.name}</td>
-                  <td className="p-4">?{product.price.toLocaleString('en-IN')}</td>
+                  <td className="p-4">₹{product.price.toLocaleString('en-IN')}</td>
                   <td className="p-4 text-white/70">{product.category}</td>
                   <td className="p-4 text-white/70">{product.brand}</td>
                   <td className="p-4">

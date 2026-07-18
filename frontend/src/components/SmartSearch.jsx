@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ArrowRight } from 'lucide-react';
@@ -41,7 +40,7 @@ export default function SmartSearch() {
 
       setLoading(true);
       try {
-        const res = await fetch(apiUrl(`/api/products?search=${query}`));
+        const res = await fetch(`/api/products?search=${query}`);
         const data = await res.json();
         setResults(data.products || []);
       } catch (error) {
@@ -133,7 +132,7 @@ export default function SmartSearch() {
                             </div>
                             <div>
                               <h4 className="font-serif text-white group-hover:text-luxury-gold transition-colors">{product.name}</h4>
-                              <p className="text-[10px] uppercase tracking-widest text-white/40">{product.brand} • ?{product.price?.toLocaleString()}</p>
+                              <p className="text-[10px] uppercase tracking-widest text-white/40">{product.brand} • ₹{product.price?.toLocaleString()}</p>
                             </div>
                           </div>
                           <ArrowRight className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-1 transition-all" />

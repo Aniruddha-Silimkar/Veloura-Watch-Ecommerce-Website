@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -75,13 +74,13 @@ export default function ProductDetails() {
   useEffect(() => {
     const fetchProduct = async () => {
       try {
-        const res = await fetch(apiUrl(`/api/products/${id}`));
+        const res = await fetch(`/api/products/${id}`);
         if (!res.ok) throw new Error('Product not found');
         const data = await res.json();
         setProduct(data);
 
         // Fetch reviews
-        const reviewsRes = await fetch(apiUrl(`/api/reviews/product/${id}`));
+        const reviewsRes = await fetch(`/api/reviews/product/${id}`);
         if (reviewsRes.ok) {
           const reviewsData = await reviewsRes.json();
           setReviews(reviewsData);
@@ -103,7 +102,7 @@ export default function ProductDetails() {
     
     setSubmittingReview(true);
     try {
-      const res = await fetch(apiUrl('/api/reviews'), {
+      const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -122,9 +121,9 @@ export default function ProductDetails() {
         setComment('');
         setRating(5);
         // Refresh product and reviews
-        const updatedProductRes = await fetch(apiUrl(`/api/products/${id}`));
+        const updatedProductRes = await fetch(`/api/products/${id}`);
         setProduct(await updatedProductRes.json());
-        const updatedReviewsRes = await fetch(apiUrl(`/api/reviews/product/${id}`));
+        const updatedReviewsRes = await fetch(`/api/reviews/product/${id}`);
         setReviews(await updatedReviewsRes.json());
       } else {
         alert(data.message || 'Failed to submit review');
@@ -143,7 +142,7 @@ export default function ProductDetails() {
 
   const handleDeleteReview = async (reviewId) => {
     try {
-      const res = await fetch(apiUrl(`/api/reviews/${reviewId}`), {
+      const res = await fetch(`/api/reviews/${reviewId}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${user.token}`,
@@ -152,7 +151,7 @@ export default function ProductDetails() {
       if (res.ok) {
         setReviews(reviews.filter((r) => r._id !== reviewId));
         // Refresh product to update average rating
-        const updatedProductRes = await fetch(apiUrl(`/api/products/${id}`));
+        const updatedProductRes = await fetch(`/api/products/${id}`);
         setProduct(await updatedProductRes.json());
       }
     } catch (error) {
@@ -250,7 +249,7 @@ export default function ProductDetails() {
               <span className="text-[10px] text-white/40 tracking-widest">{product.rating} ({product.numReviews} Reviews)</span>
             </div>
 
-            <p className="text-2xl font-sans text-white/80 tracking-wider mb-10">?{product.price?.toLocaleString()}</p>
+            <p className="text-2xl font-sans text-white/80 tracking-wider mb-10">₹{product.price?.toLocaleString()}</p>
             
             <div className="border-t border-white/10 pt-8 mb-12">
               <p className="text-sm text-white/60 leading-relaxed font-serif italic">

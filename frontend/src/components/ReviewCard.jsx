@@ -1,5 +1,4 @@
-﻿import { apiUrl } from '../lib/api';
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { ThumbsUp, MessageSquare, Star, BadgeCheck, MoreVertical, Trash2, Edit2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,7 +18,7 @@ export default function ReviewCard({ review, onUpdate, onDelete }) {
     if (!user) return alert('Please log in to helpful vote.');
     setIsLiking(true);
     try {
-      const res = await fetch(apiUrl(`/api/reviews/${review._id}/like`), {
+      const res = await fetch(`/api/reviews/${review._id}/like`, {
         method: 'PUT',
         headers: {
           Authorization: `Bearer ${user.token}`,
@@ -43,7 +42,7 @@ export default function ReviewCard({ review, onUpdate, onDelete }) {
 
     setIsReplying(true);
     try {
-      const res = await fetch(apiUrl(`/api/reviews/${review._id}/reply`), {
+      const res = await fetch(`/api/reviews/${review._id}/reply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
